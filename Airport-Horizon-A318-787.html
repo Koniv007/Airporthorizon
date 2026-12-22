@@ -210,14 +210,11 @@ body.spotting #spotTools{max-width:96vw}
 </style></head>
 <body>
 <div id="loading"><div>AIRPORT HORIZON</div></div>
-<dialog id="releaseNotes" data-version="1.2.3" aria-labelledby="releaseTitle">
-<small> AIRPORT HORIZON &nbsp; / &nbsp; UPDATE 1.2.3 </small>
+<dialog id="releaseNotes" data-version="1.2.4" aria-labelledby="releaseTitle">
+<small> AIRPORT HORIZON &nbsp; / &nbsp; UPDATE 1.2.4 </small>
 <h2 id="releaseTitle">What’s new on the apron</h2>
-<p><strong>West Atlantic</strong> gets blue engines and blue and red tail stripes on the 737 freighter.</p>
-<p><strong>Air Dolomiti</strong> brings its turquoise tail and white emblem to the E190 and E195.</p>
-<p><strong>JetBlue</strong> adds ocean waves to the A321LR tail.</p>
-<p><strong>MNG Airlines</strong> wears the green “Go Green” design on the A321P2F.</p>
-<p><strong>Sky Vision</strong> now flies an all-white A320 freighter.</p>
+<p><strong>M1 and M4</strong> now upgrade from Code C to D for the Boeing 757 and then to E for the A330 and 787. Existing turnaround upgrades already qualify for Code D.</p>
+<p><strong>Boeing 757-200 and 757-300</strong> now have more detailed nose struts, steering forks and reinforced main bogies.</p>
 <form method="dialog"><button class="primary" autofocus>Continue →</button></form>
 </dialog>
 <dialog id="start" aria-labelledby="welcome">
@@ -868,6 +865,13 @@ const Dispatch=(()=>{
  const stands=[-420,-360,-270,-180,-120,-750,-608].map((z,i)=>({
   x:324,z,yaw:Math.PI/2,no:['M1','M2','M3','M4A','M4','W1','W2'][i],cargo:i>=5,span:i===2?65:36,length:i===2?69:i===0||i>=5?45:41,
   level:[2,1,1,3,4,2,2][i],cost:[17000,0,0,29000,38000,0,24000][i]}));
+ // Preserve saved turnaround levels. The first upgrade also opens Code D.
+ function expandable(i){return i===0||i===4}
+ function capacity(s,i){
+  const level=s.stands[i];
+  if(!expandable(i)||level<2)return stands[i];
+  return {...stands[i],...(level>=3?{span:65,length:69}:{span:52,length:55})}
+ }
  function sizeCode(span){return ['A','B','C','D','E','F'][[15,24,36,52,65,80].findIndex(x=>span<x)]||'oversize'}
  function fits(type,stand=airport){
   return !!type&&type.span>0&&type.length>0&&type.span<Math.min(airport.maxSpan,stand.span??airport.maxSpan)&&
@@ -983,6 +987,10 @@ const Dispatch=(()=>{
   ...arc(332,-290,20,-P/2,P/2),[324,-270]]);
  // Join the same stand lead-ins without snapping back to exit four.
  const westIn=path([[110,-1240],...arc(175,-1175,65,-P/2,0),...wideIn.points.filter(([x,z])=>z>=-330)]);
+ // Exit five joins the apron at x=240. Use the outer lead-ins so
+ // arriving aircraft finish on the same centreline as their pushback.
+ const outerIn=lanes.map(({spur},i)=>expandable(i)?
+  path([[110,-1240],...arc(175,-1175,65,-P/2,0),...spur.points]):null);
  const smallIn=lanes.map(({lead,spur},i)=>{
   const turn=spur.points.slice(25);
   if(i>=3&&i<=4){
@@ -997,8 +1005,9 @@ const Dispatch=(()=>{
  function inbound(f){
   const number=turnoff(f);
   if(number===exits[3])return smallIn[f.stand];
-  if(number===exits[5])return westIn;
-  return (ext.widebody[f.type]||fleet[f.type]?.is757)?wideIn:lanes[f.stand][f.diagonal?'via':'in']
+  if(number===exits[5])return outerIn[f.stand]||westIn;
+  if(ext.widebody[f.type]||fleet[f.type]?.is757)return expandable(f.stand)?lanes[f.stand].in:wideIn;
+  return lanes[f.stand][f.diagonal?'via':'in']
  }
  const level=s=>1+Math.floor(s.xp/200);
  const unlocked=(s,r)=>r.available&&level(s)>=r.level&&s.rep[r.airline]>=r.rep;
@@ -1040,7 +1049,7 @@ const Dispatch=(()=>{
  const tenant=(s,i)=>s.flights.find(f=>f.stand===i&&!['taxi','hold','entry','depart'].includes(f.phase));
  function compatible(s,f,i){
   const type=fleet[f.type||routes[f.route].type];
-  return !!type&&s.stands[i]>0&&stands[i].cargo===!!type.cargo&&(!stands[i].cargo||level(s)>=2)&&fits(type,stands[i])
+  return !!type&&s.stands[i]>0&&stands[i].cargo===!!type.cargo&&(!stands[i].cargo||level(s)>=2)&&fits(type,capacity(s,i))
  }
  function reserve(s,f,i){
   if(f.phase!=='arrival'||!compatible(s,f,i)||tenant(s,i))return false;
@@ -1048,14 +1057,14 @@ const Dispatch=(()=>{
  }
  function assign(s,f){return stands.some((_,i)=>reserve(s,f,i))}
  function price(s,kind,i){
-  if(kind==='stand')return s.stands[i]?9000:stands[i].cost;
+  if(kind==='stand')return expandable(i)&&s.stands[i]===2?35000:s.stands[i]?9000:stands[i].cost;
   return (s.equipment[i]?8000:4500)+i*250
  }
  function buy(s,kind,i){
   const a=kind==='stand'?s.stands:s.equipment,cost=price(s,kind,i);
   const need=kind==='stand'?stands[i].level:1+(i>=5?1:0)+a[i];
   if(kind==='stand'&&stands[i].cargo&&level(s)<2)return false;
-  if(level(s)<need||a[i]>=2||s.credits<cost)return false;
+  if(level(s)<need||a[i]>=(kind==='stand'&&expandable(i)?3:2)||s.credits<cost)return false;
   s.credits-=cost;s.ledger.investment+=cost;a[i]++;return true
  }
  const done=f=>f.work.every(x=>x===1);
@@ -1182,7 +1191,7 @@ const Dispatch=(()=>{
    }
   }
  }
- return {links,exits,exitNumber,smallIn,inbound,cartTiming,flow,headcount,footpath,integralStairs,due,jobsFor,legSeconds,journey,types,locations,airport,sizeCode,fits,compatible,create,accept,reject,assign,reserve,tenant,buy,price,level,unlocked,ready,done,request,runway,lane,pose,step,routes,fleet,tools,jobs,stands,lanes,entry,exit}
+ return {expandable,capacity,links,exits,exitNumber,smallIn,inbound,cartTiming,flow,headcount,footpath,integralStairs,due,jobsFor,legSeconds,journey,types,locations,airport,sizeCode,fits,compatible,create,accept,reject,assign,reserve,tenant,buy,price,level,unlocked,ready,done,request,runway,lane,pose,step,routes,fleet,tools,jobs,stands,lanes,entry,exit}
 })();
 if(typeof module!=='undefined')module.exports=Dispatch;
 
@@ -5568,7 +5577,14 @@ function wheel757(axle,wheels,metal,chrome,sign,z,r){
  combineRigid(w,w.children)
 }
 function bogie757(pivot,axle,wheels,metal,chrome,r){
- cyl(pivot,metal,0,-1.23,0,.104,1.56);
+ cyl(pivot,metal,0,-1.23,0,.144,1.56);
+ for(const y of [-.62,-1.49,-1.92])cyl(pivot,metal,0,y,0,.173,.092);
+ cyl(axle,chrome,0,0,0,.142,.42,'x');
+ for(const a of [-1,1]){
+  box(axle,metal,0,a*.087,0,.199,.033,1.38);
+  rod(pivot,metal,[a*.096,-1.48,0],[a*.25,-.31,-1.07],.053);
+  for(const z of [-.676,.676])cyl(axle,0x414951,a*.155,0,z,.173,.092,'x')
+ }
  rod(pivot,chrome,[0,-1.58,0],[.12,-.29,-1.38],.044);
  box(axle,metal,0,0,0,.162,.148,1.39);
  for(const d of [-.676,.676]){
@@ -6318,7 +6334,28 @@ for(const side of [-1,0,1]){
  cyl(leg,navy,0,.22,0,radius*1.14,.083);
  cyl(leg,0x666d78,0,0,0,radius*.9,r*1.44,'x');
  if(b75){
-  if(nose)cyl(pivot,chrome,0,-1.37,0,.068,1.28);
+  if(nose){
+   // The upper drag brace stays with the trunnion. The sliding piston
+   // travels with the leg and the steering fork turns with both tyres.
+   cyl(pivot,alum,0,-.96,0,.116,1.86);
+   cyl(pivot,chrome,0,-1.83,0,.089,.42);
+   for(const y of [-.35,-.73,-1.41,-1.76,-1.88])cyl(pivot,silver,0,y,0,.139,.066);
+   cyl(leg,chrome,0,.56,0,.077,.96);
+   cyl(leg,alum,0,.24,0,.113,.31);
+   cyl(axle,steel,0,0,0,.094,.46,'x');
+   cyl(axle,alum,0,.11,0,.106,.23);
+   for(const a of [-1,1]){
+    rod(pivot,alum,[a*.08,-1.39,.06],[a*.23,-.24,1.03],.054);
+    rod(pivot,steel,[a*.12,-.67,.04],[a*.18,-.78,.56],.03);
+    cyl(pivot,steel,a*.127,-1.39,.065,.066,.072,'x');
+    rod(pivot,rubber,[a*.116,-.42,-.036],[a*.126,-1.77,-.05],.016);
+    rod(leg,alum,[a*.067,.14,0],[a*.067,.43,.207],.039);
+    rod(leg,chrome,[a*.067,.43,.207],[a*.067,.78,0],.035);
+    rod(pivot,alum,[a*.39,-.06,-.55],[a*.12,-.5,-.06],.028)
+   }
+   cyl(leg,steel,0,.43,.207,.061,.215,'x');
+   cyl(axle,steel,0,.34,-.11,.087,.1,'z')
+  }
   else bogie757(pivot,axle,wheels,silver,chrome,r)
  }
  for(let sign of [-1,1]){
@@ -6328,8 +6365,10 @@ for(const side of [-1,0,1]){
   cyl(axle,0x353639,r*.151*sign,0,0,r*.58,.078,'x');
   }
   rod(pivot,alum,[sign*.035,-.92,.025],[sign*.12,0,nose?.79:-.74],.05);
+  if(!(b75&&nose)){
   rod(leg,chrome,[sign*.06,.22,0],[sign*.06,.47,.21],.032);
   rod(leg,alum,[sign*.06,.47,.21],[sign*.06,.74,.03],.031);
+  }
   if(nose||side===sign){
    const panel=group(gear,x+sign*(nose?.444:.51),nose?1.99:2.16,z+(nose?-.58:0));
    if(bus&&!nose){
@@ -9724,11 +9763,11 @@ function routeDetails(){
    (note?sub(note):'')+'</span><b>'+(selected?'✓':'Select')+'</b>','aircraft',key,'planeChoice '+(selected?'picked':''))
  }).join('')+'</div>';
  const wideType=expansion.widebody[contract.type]?contract.type:!chosen&&expansion.widebody[r.type]?r.type:null;
- if(wideType)html+=sub('Simulated nonstop · '+r.km+' km · Range '+D.fleet[wideType].rangeKm+' km · M3 only (Code E)');
+ if(wideType)html+=sub('Simulated nonstop · '+r.km+' km · Range '+D.fleet[wideType].rangeKm+' km · Code E · M3 or upgraded M1 / M4');
  if(chosen&&r.airline==='BA'&&contract.type==='B738')html+=sub('British Airways colours · Comair South Africa · 162 seats · simulated BRQ route');
  if(chosen&&D.fleet[contract.type].cargo)html+=sub('Cargo only · W1 or W2 · Level 2 · Main deck and lower hold');
- else if(chosen&&D.fleet[contract.type].is757)html+=sub('Boeing 757 · M3 only (Code D aircraft) · Range '+D.fleet[contract.type].rangeKm+' km');
- else if(chosen&&!wideType&&D.fleet[contract.type].length>41)html+=sub('Long aircraft · M1 or M3 only');
+ else if(chosen&&D.fleet[contract.type].is757)html+=sub('Boeing 757 · Code D · M3 or upgraded M1 / M4 · Range '+D.fleet[contract.type].rangeKm+' km');
+ else if(chosen&&!wideType&&D.fleet[contract.type].length>41)html+=sub('Long aircraft · M1, M3 or upgraded M4');
 
  if(['BOE','B7T'].includes(r.airline))html+=sub('Demonstration flight · Boeing test aircraft');
  if(!wideType&&(['PS','ALI'].includes(r.airline)||expansion.ports.some(a=>a[0]===r.code)))html+=sub('Simulated route · includes historical services');
@@ -10025,7 +10064,9 @@ function flightView(){
  if(r.airline==='BA'&&f.type==='B738')html+=sub('Historical franchise · Operated by Comair South Africa');
  if(f.phase==='arrival'){
   html+=row(D.stands.map((s,i)=>D.compatible(state,f,i)&&(!D.tenant(state,i)||i===f.stand)?button(s.no,'reserve',i,f.stand===i?'primary':''):'').join('')+button('Auto assign','assign'));
-  if(f.stand===null)html+=sub(D.fleet[f.type]?.is757?(D.tenant(state,2)?'M3 is occupied. Reserve it for the 757 once the aircraft leaves.':'Reserve M3 for the 757.'):expansion.widebody[f.type]?(D.tenant(state,2)?'M3 is occupied. Reserve it once the aircraft leaves.':'Reserve M3 for '+D.fleet[f.type].label+'.'):'Choose an available stand or open a new one.')
+  if(f.stand===null)html+=sub(D.fleet[f.type]?.is757||expansion.widebody[f.type]?
+   'Reserve M3 or upgrade M1 / M4 to Code '+D.sizeCode(equipment.span)+'.':'Choose an available stand or open a new one.')
+
  }else html+=row(button(icon('view')+' Detail','focus')+button('Follow','follow'));
  const act=actionFor(f);
  if(f.request){
@@ -10059,12 +10100,15 @@ function standView(){
  let html=row(button('Auto assignment '+(state.auto?'✓':'· off'),'auto'));
  for(const [i,t] of D.stands.entries()){
   const f=D.tenant(state,i);
-  html+=button('<span>'+t.no+(t.cargo?' · Cargo':'')+' &nbsp; '+status(i)+'</span><span>'+(f?call(f):status(i)!=='Closed'?'Code '+(t.span===65?'E':'C')+' · '+t.length+' m long':'Lv. '+t.level)+'</span>','stand',i,'flight '+(stand===i?'selected':''))
+  const cap=D.capacity(state,i);
+  html+=button('<span>'+t.no+(t.cargo?' · Cargo':'')+' &nbsp; '+status(i)+'</span><span>'+(f?call(f):status(i)!=='Closed'?'Code '+D.sizeCode(cap.span-0.01)+' · '+cap.length+' m long':'Lv. '+t.level)+'</span>','stand',i,'flight '+(stand===i?'selected':''))
  }
  const f=D.tenant(state,stand),v=state.stands[stand];
- html+=divider+pair('Stand '+D.stands[stand].no,v===2?'Turnaround +15 %':'')+row(button('Locate','locate')+(f?button(call(f),'select',f.id):''));
+ html+=divider+pair('Stand '+D.stands[stand].no,v>1?'Turnaround +'+15*(v-1)+' %':'')+row(button('Locate','locate')+(f?button(call(f),'select',f.id):''));
  if(D.stands[stand].cargo&&D.level(state)<2)return html+sub('Cargo handling unlocks at level 2.');
- if(v<2)html+=row(button((v?'Upgrade':'Open')+' · '+money(D.price(state,'stand',stand)),'buyStand',stand,'primary'));
+ const expand=D.expandable(stand);
+ if(expand)html+=sub('Code C → D (55 m) → E (69 m) · +15% turnaround speed per upgrade');
+ if(v<(expand?3:2))html+=row(button((!v?'Open':expand?'Upgrade to Code '+(v===1?'D':'E'):'Upgrade')+' · '+money(D.price(state,'stand',stand)),'buyStand',stand,'primary'));
  return html
 }
 function financeView(){
