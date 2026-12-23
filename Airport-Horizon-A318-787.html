@@ -207,18 +207,86 @@ body.spotting #spotTools{max-width:96vw}
 #releaseNotes h2{margin:8px 0 16px}
 #releaseNotes strong{color:white}
 #releaseNotes button{width:100%;margin-top:8px}
+
+/* Airfield signage, enamel black and taxiway yellow */
+body{--mint:#ffbc37;--sub:#b7bdc3;--line:#ffffff22}
+body{font-family:Arial,Helvetica,sans-serif;letter-spacing:.005em}
+body .panel,body dialog,body header.panel,body #releaseNotes{background:#1b1e22;color:#f5f4ed;border:1px solid #43464a;border-radius:4px;box-shadow:0 3px 9px #0003;backdrop-filter:none}
+body button,body input,body select,body .flight,body .airportItem,body .airline,body .planeChoice,body .pin,body .mapTools,body .track,body .badge,body .tag{border-radius:3px;box-shadow:none}
+body button{background:#31353a;font-weight:600}
+body button:hover{background:#454b52}
+body .primary,body nav button.active,body .primary:hover{color:#16181a;background:var(--mint);box-shadow:none;border-radius:3px}
+body .primary:hover{background:#ffd47c}
+body :focus-visible{outline:2px solid #ffbd38;outline-offset:2px}
+body small,.caption,#start label,.careerStrip,.identity,.metric span,.tag,.airportItem strong{font-family:Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+header.panel{border-top:0;top:0;left:0;right:0;border-radius:0;padding:8px 18px}
+#brand svg{width:37px;height:37px}
+#brand strong{letter-spacing:-.045em;font-size:17px}
+#brand small{margin-top:2px}
+#strip,#cash,.gold{color:var(--mint)}
+#rate{color:var(--mint);min-width:42px}
+#tabs{padding:4px;gap:2px}
+#tabs button:not(.active),aside.panel button{background:none;color:#ecebe6}
+#tabs button:hover:not(.active),aside.panel button:hover{background:#393d42}
+aside.panel{gap:0;padding:3px}
+aside.panel button+button{border-top:1px solid var(--line)}
+#card{border-top:3px solid var(--mint);padding:14px}
+#card h2,#settings h2,#releaseTitle{letter-spacing:-.04em;font-size:23px}
+#card .flight,#card .airline,#card .planeChoice,.airportItem{background:#272b30;border:0;border-bottom:1px solid #ffffff20;border-radius:0}
+#card .flight:hover,#card .airportItem:hover,#card .airline:hover,#card .planeChoice:hover{background:#393e44}
+#card .selected,#card button.chosen:not(.city),#card button[aria-pressed=true]{background:#423820;box-shadow:inset 3px 0 var(--mint)}
+#card .tag,.careerStrip{color:var(--mint);background:#121416}
+.careerStrip{padding:10px;font-size:12px;margin-bottom:12px;line-height:1.55;border-left:3px solid var(--mint)}
+.careerStrip b{color:#fff;margin-right:8px}
+#labels .pin,#spotTools,#toast{background:#16191dee;color:#fff;border:1px solid #ffffff42}
+#labels .pin:hover,#labels .pin.active{color:#151718;background:var(--mint)}
+#settings select,#spotTools select,#card input,#card select{background:#101215;color:white;border:1px solid #585d62;border-radius:2px}
+#settings a{color:var(--mint)}
+body #loading{background:#17191b}
+#loading svg{display:block;width:74px;height:74px;margin:0 auto 20px}
+body #loading div:after{background:var(--mint);animation:none}
+body #start{inset:0 auto 0 0;margin:0;width:min(438px,100%);height:100dvh;padding:clamp(20px,4vw,48px);background:#f4f2e9;color:#17191a;border:0;border-radius:0;overflow:auto;box-shadow:8px 0 28px #0002}
+#start::backdrop{background:#17191916}
+.identity{display:flex;align-items:center;gap:14px;font-size:12px;line-height:1.6;font-weight:bold}
+.identity svg{width:53px;height:53px}
+#start #welcome{font-size:clamp(44px,min(7vw,10vh),80px);letter-spacing:-.075em;line-height:.89;margin:30px 0;font-weight:800;text-shadow:none}
+#start section.panel{background:none;color:inherit;width:100%;padding:20px 0 0;box-shadow:none;border:none;border-top:2px solid;border-radius:0}
+#start section label{color:#44484a;font-size:12px}
+#start section select{background:transparent;color:#151719;border:0;border-bottom:1px solid #abaea7;padding:9px 0;border-radius:0}
+#start section p,#start section a{color:#515454;line-height:1.55}
+#start #enter{display:flex;justify-content:space-between;padding:15px 19px;font-size:17px}
+#desktopStart button{color:white;flex:1}
+#start input{accent-color:#222}
+body #releaseNotes{width:min(490px,92vw);max-width:92vw;max-height:90dvh;border-top:4px solid var(--mint)}
+#releaseNotes .resetWarning{font:900 clamp(23px,3vw,32px)/1.08 Arial;color:#ff5753;letter-spacing:-.025em;padding:16px 0;border-block:1px solid #ffffff26}
+dialog p{color:#d5d7d9}
+dialog::backdrop{background:#11141987}
+@media(min-width:761px){#tabs button{padding-inline:16px}#card:not(.routeCard){width:356px}}
+@media(max-width:760px){header.panel{padding:6px;gap:3px}#tabs button{padding:4px 2px}body #start{justify-content:safe center;padding:22px}#card{padding:10px}}
+@media(max-height:580px){body #start{justify-content:flex-start;padding:15px 24px}#start #welcome{font-size:34px;margin:12px 0}#welcome br{display:none}#welcome br+*{margin-left:6px}.identity svg{width:35px;height:35px}#start section.panel{padding-top:10px}#start section p{margin:5px 0}#start section select{padding:5px 0}#start #enter{padding:8px;min-height:38px}}
+
+#card .stripTicket{width:100%;margin-top:11px;background:#f3f1e7;color:#181b1e;padding:0;justify-content:space-between;text-align:left;border-radius:2px 2px 0 0;border-left:5px solid var(--mint)}
+.stripTicket span{padding:10px 14px}
+.stripTicket span+span{border-left:1px dashed #898881;min-width:76px;text-align:center}
+.stripTicket small{font-size:12px;color:#444;letter-spacing:1px}
+.stripTicket strong{font-size:23px;letter-spacing:-.04em}
+.stripTimes{display:flex;justify-content:space-between;background:#34383a;font:13px Consolas,monospace;padding:7px 12px;margin-bottom:12px}
+.stripTimes b{color:var(--mint)}
+@media(max-width:760px){#tabs button{font-size:10px}#tabs{gap:0}#card .stripTicket strong{font-size:19px}}
 </style></head>
 <body>
-<div id="loading"><div>AIRPORT HORIZON</div></div>
-<dialog id="releaseNotes" data-version="1.2.4" aria-labelledby="releaseTitle">
-<small> AIRPORT HORIZON &nbsp; / &nbsp; UPDATE 1.2.4 </small>
-<h2 id="releaseTitle">What’s new on the apron</h2>
-<p><strong>M1 and M4</strong> now upgrade from Code C to D for the Boeing 757 and then to E for the A330 and 787. Existing turnaround upgrades already qualify for Code D.</p>
-<p><strong>Boeing 757-200 and 757-300</strong> now have more detailed nose struts, steering forks and reinforced main bogies.</p>
+<div id="loading"><div><svg viewBox="0 0 128 128" aria-hidden="true" style="stroke:none"><rect width="128" height="128" rx="19" fill="#ffb629"/><path fill="#191c20" d="M12 82L58 23H78L51 60L108 38L116 45L65 77L87 77L95 88H55L36 107H19L43 74Z"/><path fill="#191c20" d="M64 97H114V104H58Z"/></svg>AIRPORT HORIZON</div></div>
+<dialog id="releaseNotes" data-version="1.3.0" aria-labelledby="releaseTitle">
+<small>Airport Horizon &nbsp; / &nbsp; 1.3.0</small>
+<h2 id="releaseTitle">New career</h2>
+<p class="resetWarning" lang="cs">VSECHNY SAVY BYLY KVULI UPDATU RESETOVANY.</p>
+<p>Start at Brno with Smartwings, Ryanair, Wizz Air, ČSA and Eurowings. Earn 200 XP per level to unlock more carriers through level 5.</p>
+<p>The new contracts desk shows your progress and puts available airlines first.</p>
 <form method="dialog"><button class="primary" autofocus>Continue →</button></form>
 </dialog>
 <dialog id="start" aria-labelledby="welcome">
-<small>BRQ &nbsp; / &nbsp; Airport operations</small><h1 id="welcome">Airport Horizon</h1>
+<div class="identity"><svg viewBox="0 0 128 128" aria-hidden="true" style="stroke:none"><rect width="128" height="128" rx="19" fill="#ffb629"/><path fill="#191c20" d="M12 82L58 23H78L51 60L108 38L116 45L65 77L87 77L95 88H55L36 107H19L43 74Z"/><path fill="#191c20" d="M64 97H114V104H58Z"/></svg><span>BRNO–TUŘANY<br>LKTB &nbsp; / &nbsp; 49°09′ N &nbsp; 16°42′ E</span></div>
+<h1 id="welcome">Airport <br>Horizon</h1>
 <section class="panel">
 <label for="homeAirport">Operating base</label>
 <select id="homeAirport"><option value="BRQ">BRQ · Brno–Tuřany, Czechia</option></select>
@@ -226,12 +294,12 @@ body.spotting #spotTools{max-width:96vw}
 <label for="startView">Starting view</label>
 <select id="startView"><option value="apron">Passenger apron</option><option value="tower">Control tower</option><option value="cargo">Cargo apron</option><option value="map">Airport overview</option><option value="region">Airport &amp; countryside</option><option value="town">Tuřany · rooftops</option><option value="highway">D1 motorway</option></select>
 <p><input type="checkbox" id="real" checked> Live weather · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
-<button class="primary" id="enter">Enter Brno →</button>
+<button class="primary" id="enter">Start shift &nbsp; →</button>
 <div id="desktopStart" class="row" hidden><button id="desktopMenu">Saves &amp; display</button><button id="quitStart">Exit</button></div>
 <p hidden id="desktopNotice" role="status"></p></section>
 </dialog>
 <header class="panel">
-<div id="brand"><svg viewBox="0 0 44 44"><path d="M3 32H41M6 38H38M6 26A17 17 0 0 1 36 11M4 28L37 7L24 28L21 19Z"/></svg><div><strong>AIRPORT HORIZON</strong><small>BRQ &nbsp; / &nbsp; Brno–Tuřany</small></div></div>
+<div id="brand"><svg viewBox="0 0 128 128" aria-hidden="true" style="stroke:none"><rect width="128" height="128" rx="19" fill="#ffb629"/><path fill="#191c20" d="M12 82L58 23H78L51 60L108 38L116 45L65 77L87 77L95 88H55L36 107H19L43 74Z"/><path fill="#191c20" d="M64 97H114V104H58Z"/></svg><div><strong>AIRPORT HORIZON</strong><small>BRQ &nbsp; / &nbsp; Brno–Tuřany</small></div></div>
 <div class="metric desk"><small>Runway 27</small><span id="strip"></span></div>
 <div class="metric"><small>Time</small><span id="clock"></span></div>
 <div class="metric desk"><small>Level</small><span id="level"></span></div>
@@ -1010,6 +1078,15 @@ const Dispatch=(()=>{
   return lanes[f.stand][f.diagonal?'via':'in']
  }
  const level=s=>1+Math.floor(s.xp/200);
+ // Carrier access is a floor. Individual routes retain their reputation gates.
+ const carrierLevels=[
+  'QS FR W6 OK EW',
+  'ASL PC XQ HLJ LO OS EN U2 HV V7 E4 JP WLC OU RO FB LG',
+  'BA AF DE LH AZ ALI IB DY EI A3 PS KL LX SK TP SN AY VY LS FI JU X3 UX TO BY KM VF AB MT JMC',
+  'CZ BOE SU S7 TK 4O PRD GEC ZT LYX IZ NO MS FZ SVI MB NPT B7T'
+ ];
+ const carrierLevel=Object.fromEntries(carrierLevels.flatMap((ids,i)=>ids.split(' ').map(id=>[id,i+1])));
+ for(const r of routes)r.level=Math.max(r.level,carrierLevel[r.airline]??5);
  const unlocked=(s,r)=>r.available&&level(s)>=r.level&&s.rep[r.airline]>=r.rep;
  function create(old={}){
   const s={version:3,starterRecurring:true,time:0,id:0,credits:25000+Math.max(0,Number(old.credits)||0),xp:0,rep:Object.fromEntries(routes.map(r=>[r.airline,0])),
@@ -9741,7 +9818,7 @@ function routeDetails(){
  if(!r)return destinationList();
  const o=state.offers[i],f=state.flights.find(v=>v.route===i);
  let html='<div class="routeHead">'+pair('<small>BRQ &nbsp; → &nbsp; '+r.code+' &nbsp; · &nbsp; '+r.km.toLocaleString('en-US')+' KM</small>',button('Change','destinations'))+'<h2>'+r.city+'</h2></div>';
- html+='<div class="caption">Airline <span>Due now</span></div><div class="choices">'+byAirport(r.code).slice().sort((a,b)=>D.due(state,a.index)-D.due(state,b.index)).map(v=>{
+ html+='<div class="caption">Airline <span>Due now</span></div><div class="choices">'+byAirport(r.code).slice().sort((a,b)=>Number(D.unlocked(state,b))-Number(D.unlocked(state,a))||a.level-b.level||D.due(state,a.index)-D.due(state,b.index)).map(v=>{
   const code=v.airline;
   return button('<i class="badge '+code+'">'+code+'</i><span>'+airlines[code]+sub(!D.unlocked(state,v)?'Locked · Lv. '+v.level:D.due(state,v.index)?money(D.due(state,v.index)):'No fee')+'</span>','carrier',code,'airline '+(code===contract.airline?'picked':''))
  }).join('')+'</div>';
@@ -9782,7 +9859,10 @@ function routeDetails(){
  row(button('Decline','reject',i)+sub('Offer until '+hm(o.until)))
 }
 function offersView(){
- return '<div class="planner"><div class="atlasPanel">'+routeMap()+'<div class="mapFoot"><span>● &nbsp; '+(contract.airline?airlines[contract.airline]+' · BRQ → '+D.routes[contract.index].city:'Tap numbers to zoom')+'</span>Drag to pan · Scroll or pinch to zoom</div></div><section>'+routeDetails()+'</section></div>'
+ const unlocked=new Set(D.routes.filter(r=>D.unlocked(state,r)).map(r=>r.airline));
+ const next=[...new Set(D.routes.filter(r=>r.available&&r.level===D.level(state)+1&&!unlocked.has(r.airline)).map(r=>airlines[r.airline]))];
+ const desk='<div class="careerStrip"><b>LEVEL '+D.level(state)+'</b> '+unlocked.size+' airlines'+(next.length?' &nbsp; / &nbsp; Next · '+next.slice(0,3).join(', ')+(next.length>3?' +'+(next.length-3):''):'')+'</div>';
+ return '<div class="planner"><div class="atlasPanel">'+routeMap()+'<div class="mapFoot"><span>● &nbsp; '+(contract.airline?airlines[contract.airline]+' · BRQ → '+D.routes[contract.index].city:'Tap numbers to zoom')+'</span>Drag to pan · Scroll or pinch to zoom</div></div><section>'+desk+routeDetails()+'</section></div>'
 }
 
 ;
@@ -9935,7 +10015,7 @@ function resize(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(nativeGame)resizeDesktop();else{renderer.setPixelRatio(min(high?1.7:1.18,devicePixelRatio));renderer.setSize(innerWidth,innerHeight)}
  $('quality').textContent='Graphics • '+(high?'High':'Eco')}
 onresize=()=>{resize();if($('start').open){airportCamera.update(0);renderer.render(scene,camera)}};resize();$('quality').onclick=()=>{high=!high;if(nativeGame)window.onresize();else resize()};
-const key='airport-horizon.brq.v3';
+const key='airport-horizon.brq.career-130';
 let stored=true;
 function restore(){
  try{
@@ -9990,7 +10070,7 @@ function restore(){
    return s
   }
   if(nativeGame)throw Error('Incompatible save data');
-  return D.create(JSON.parse(localStorage.getItem('airport-horizon.web.v1'))||{})
+  return D.create()
  }catch(e){if(nativeGame)throw e;return D.create()}
 }
 const state=restore();
@@ -10056,9 +10136,11 @@ function flightView(){
  }
  if(away)list+=divider+sub('Away from Brno')+away;
  const f=current();if(!f)return html+row(button('Find a contract','tab','offers','primary'))+list;
- html+=button(call(f)+' · '+phaseTitle(f)+' · '+(D.stands[f.stand]?.no||'No stand'),'select',f.id,'flight selected');
- const r=route(f);
- html+=divider+pair('<b>'+airlines[r.airline]+(r.operator===r.airline?'':' / '+airlines[r.operator])+' · '+D.fleet[f.type||r.type].label+'</b>',r.code+' ⇄ BRQ')+sub('Arrival '+hm(f.eta)+' · Departure '+hm(f.due)+' · '+r.airline+' '+(r.num+1));
+ const r=route(f),gate=D.stands[f.stand]?.no||'—';
+ const direction=outbound(f)?'BRQ → '+r.code:r.code+' → BRQ';
+ html+=button('<span><small>'+call(f)+'</small><strong>'+direction+'</strong></span><span><small>Stand</small><strong>'+gate+'</strong></span>','select',f.id,'stripTicket');
+ html+='<div class="stripTimes"><b>'+phaseTitle(f)+'</b><span>'+hm(f.eta)+' / '+hm(f.due)+'</span></div>';
+ html+=pair('<b>'+airlines[r.airline]+(r.operator===r.airline?'':' / '+airlines[r.operator])+'</b>',D.fleet[f.type||r.type].label)+sub('Arrival '+hm(f.eta)+' · Departure '+hm(f.due)+' · '+r.airline+' '+(r.num+1));
  const equipment=D.fleet[f.type||r.type];
  if(equipment.engine)html+=sub(equipment.engine+' · '+equipment.tip+' · '+equipment.span+' m span');
  if(r.airline==='BA'&&f.type==='B738')html+=sub('Historical franchise · Operated by Comair South Africa');
